@@ -3,6 +3,8 @@ package org.assertJExercises;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+
 import static org.assertj.core.api.Assertions.*;
 
 public class AssertJExercisesTest {
@@ -38,6 +40,17 @@ public class AssertJExercisesTest {
     void should_assert_different_reference() {
         IntegerBox a = new IntegerBox(22);
         IntegerBox b = new IntegerBox(22);
+
         assertThat(a).isNotSameAs(b);
     }
+
+    // Exercise 3
+    @Test
+    void should_assert_two_int_arrays_are_identical(){
+        int [] array1 = {1,2,3,4,5};
+        int [] array2 = {1,2,3,4,5};
+
+        assertThat(array1).isEqualTo(array2);
+    }
+
 }
