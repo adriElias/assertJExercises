@@ -7,7 +7,7 @@ import static org.assertj.core.api.Assertions.*;
 
 public class AssertJExercisesTest {
 
-    //Ejericio 1
+    // Exercise 1
     @Test
     void should_assert_integer_values_are_equals() {
 
@@ -23,5 +23,21 @@ public class AssertJExercisesTest {
         IntegerBox b = new IntegerBox(2);
 
         assertThat(a.getValue()).isNotEqualTo(b.getValue());
+    }
+
+    // Exercise 2
+    @Test
+    void  should_assert_same_reference(){
+        IntegerBox a = new IntegerBox(22);
+        IntegerBox b = a;
+
+        assertThat(a).isSameAs(b);
+    }
+
+    @Test
+    void should_assert_different_reference() {
+        IntegerBox a = new IntegerBox(22);
+        IntegerBox b = new IntegerBox(22);
+        assertThat(a).isNotSameAs(b);
     }
 }
